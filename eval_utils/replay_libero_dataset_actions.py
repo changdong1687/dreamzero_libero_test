@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -25,6 +26,27 @@ DEFAULT_LIBERO_ROOT = Path(__file__).resolve().parents[2] / "LIBERO"
 
 def ensure_libero_imports(libero_root: Path) -> None:
     libero_root = libero_root.resolve()
+    benchmark_root = libero_root / "libero" / "libero"
+    if not benchmark_root.is_dir():
+        raise RuntimeError(f"Invalid LIBERO root: expected directory at {benchmark_root}")
+
+    config_dir = REPO_ROOT / ".libero_eval_config"
+    config_dir.mkdir(parents=True, exist_ok=True)
+    config_file = config_dir / "config.yaml"
+    config_file.write_text(
+        "\n".join(
+            [
+                f"assets: {benchmark_root / 'assets'}",
+                f"bddl_files: {benchmark_root / 'bddl_files'}",
+                f"benchmark_root: {benchmark_root}",
+                f"datasets: {benchmark_root.parent / 'datasets'}",
+                f"init_states: {benchmark_root / 'init_files'}",
+                "",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    os.environ["LIBERO_CONFIG_PATH"] = str(config_dir)
     if str(libero_root) not in sys.path:
         sys.path.insert(0, str(libero_root))
 

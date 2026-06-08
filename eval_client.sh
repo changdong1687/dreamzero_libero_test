@@ -1,0 +1,122 @@
+CHECKPOINT_PATH=./checkpoints/dreamzero_libero_wan22_2gpu_gbs16/checkpoint-9500 \
+  LIBERO_ROOT=/inspire/hdd/project/realtimedecisionmaking/chentao-25011/surd/codes/LIBERO \
+  SERVER_HOST=127.0.0.1 \
+  SERVER_PORT=8000 \
+  BENCHMARK_NAME=libero_spatial \
+  TASK_IDS="1" \
+  N_EVAL=1 \
+  OPEN_LOOP_HORIZON=4 \
+  CAMERA_HEIGHT=128 \
+  CAMERA_WIDTH=128 \
+  OUTPUT_DIR=./runs/libero_spatial_wan22_ckpt9500_eval \
+  SAVE_VIDEO=true \
+  SAVE_VIDEO_PRED=false \
+  bash scripts/eval/libero_single_task_client.sh
+
+
+CHECKPOINT_PATH=./checkpoints/dreamzero_libero_wan22_2gpu_gbs16/checkpoint-9500 \
+  LIBERO_ROOT=/inspire/hdd/project/realtimedecisionmaking/chentao-25011/surd/codes/LIBERO \
+  SERVER_HOST=127.0.0.1 \
+  SERVER_PORT=8000 \
+  BENCHMARK_NAME=libero_spatial \
+  TASK_IDS="3" \
+  N_EVAL=1 \
+  OPEN_LOOP_HORIZON=4 \
+  CAMERA_HEIGHT=128 \
+  CAMERA_WIDTH=128 \
+  OUTPUT_DIR=./runs/libero_spatial_wan22_ckpt9500_eval \
+  SAVE_VIDEO=true \
+  SAVE_VIDEO_PRED=false \
+  bash scripts/eval/libero_single_task_client.sh
+
+
+CHECKPOINT_PATH=./checkpoints/dreamzero_libero_wan22_2gpu_gbs16/checkpoint-9500 \
+  LIBERO_ROOT=/inspire/hdd/project/realtimedecisionmaking/chentao-25011/surd/codes/LIBERO \
+  SERVER_HOST=127.0.0.1 \
+  SERVER_PORT=8000 \
+  BENCHMARK_NAME=libero_spatial \
+  TASK_IDS="4" \
+  N_EVAL=1 \
+  OPEN_LOOP_HORIZON=4 \
+  CAMERA_HEIGHT=128 \
+  CAMERA_WIDTH=128 \
+  OUTPUT_DIR=./runs/libero_spatial_wan22_ckpt9500_eval \
+  SAVE_VIDEO=true \
+  SAVE_VIDEO_PRED=false \
+  bash scripts/eval/libero_single_task_client.sh
+
+
+CHECKPOINT_PATH=./checkpoints/dreamzero_libero_wan22_2gpu_gbs16/checkpoint-9500 \
+  LIBERO_ROOT=/inspire/hdd/project/realtimedecisionmaking/chentao-25011/surd/codes/LIBERO \
+  SERVER_HOST=127.0.0.1 \
+  SERVER_PORT=8000 \
+  BENCHMARK_NAME=libero_spatial \
+  TASK_IDS="5" \
+  N_EVAL=1 \
+  OPEN_LOOP_HORIZON=4 \
+  CAMERA_HEIGHT=128 \
+  CAMERA_WIDTH=128 \
+  OUTPUT_DIR=./runs/libero_spatial_wan22_ckpt9500_eval \
+  SAVE_VIDEO=true \
+  SAVE_VIDEO_PRED=false \
+  bash scripts/eval/libero_single_task_client.sh
+
+CHECKPOINT_PATH=./checkpoints/dreamzero_libero_wan22_2gpu_gbs16/checkpoint-9500 \
+  LIBERO_ROOT=/inspire/hdd/project/realtimedecisionmaking/chentao-25011/surd/codes/LIBERO \
+  SERVER_HOST=127.0.0.1 \
+  SERVER_PORT=8000 \
+  BENCHMARK_NAME=libero_spatial \
+  TASK_IDS="6" \
+  N_EVAL=1 \
+  OPEN_LOOP_HORIZON=4 \
+  CAMERA_HEIGHT=128 \
+  CAMERA_WIDTH=128 \
+  OUTPUT_DIR=./runs/libero_spatial_wan22_ckpt9500_eval \
+  SAVE_VIDEO=true \
+  SAVE_VIDEO_PRED=false \
+  bash scripts/eval/libero_single_task_client.sh
+
+CHECKPOINT_PATH=./checkpoints/dreamzero_libero_wan22_2gpu_gbs16/checkpoint-9500 \
+  LIBERO_ROOT=/inspire/hdd/project/realtimedecisionmaking/chentao-25011/surd/codes/LIBERO \
+  SERVER_HOST=127.0.0.1 \
+  SERVER_PORT=8000 \
+  BENCHMARK_NAME=libero_spatial \
+  TASK_IDS="7" \
+  N_EVAL=1 \
+  OPEN_LOOP_HORIZON=4 \
+  CAMERA_HEIGHT=128 \
+  CAMERA_WIDTH=128 \
+  OUTPUT_DIR=./runs/libero_spatial_wan22_ckpt9500_eval \
+  SAVE_VIDEO=true \
+  SAVE_VIDEO_PRED=false \
+  bash scripts/eval/libero_single_task_client.sh
+
+CHECKPOINT_PATH=./checkpoints/dreamzero_libero_wan22_2gpu_gbs16/checkpoint-9500 \
+  LIBERO_ROOT=/inspire/hdd/project/realtimedecisionmaking/chentao-25011/surd/codes/LIBERO \
+  SERVER_HOST=127.0.0.1 \
+  SERVER_PORT=8000 \
+  BENCHMARK_NAME=libero_spatial \
+  TASK_IDS="8" \
+  N_EVAL=1 \
+  OPEN_LOOP_HORIZON=4 \
+  CAMERA_HEIGHT=128 \
+  CAMERA_WIDTH=128 \
+  OUTPUT_DIR=./runs/libero_spatial_wan22_ckpt9500_eval \
+  SAVE_VIDEO=true \
+  SAVE_VIDEO_PRED=false \
+  bash scripts/eval/libero_single_task_client.sh
+
+CHECKPOINT_PATH=./checkpoints/dreamzero_libero_wan22_2gpu_gbs16/checkpoint-9500 \
+  LIBERO_ROOT=/inspire/hdd/project/realtimedecisionmaking/chentao-25011/surd/codes/LIBERO \
+  SERVER_HOST=127.0.0.1 \
+  SERVER_PORT=8000 \
+  BENCHMARK_NAME=libero_spatial \
+  TASK_IDS="9" \
+  N_EVAL=1 \
+  OPEN_LOOP_HORIZON=4 \
+  CAMERA_HEIGHT=128 \
+  CAMERA_WIDTH=128 \
+  OUTPUT_DIR=./runs/libero_spatial_wan22_ckpt9500_eval \
+  SAVE_VIDEO=true \
+  SAVE_VIDEO_PRED=false \
+  bash scripts/eval/libero_single_task_client.sh

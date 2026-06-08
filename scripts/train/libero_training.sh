@@ -7,7 +7,7 @@ export HYDRA_FULL_ERROR=1
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 REPO_ROOT=$(cd "$SCRIPT_DIR/../.." && pwd)
 
-LIBERO_DATA_ROOT=${LIBERO_DATA_ROOT:-"$REPO_ROOT/data/your_data_root"}
+LIBERO_DATA_ROOT=${LIBERO_DATA_ROOT:-"$REPO_ROOT/data/libero_spatial_lerobot_chunked_ee"}
 OUTPUT_DIR=${OUTPUT_DIR:-"$REPO_ROOT/checkpoints/dreamzero_libero"}
 if [ -z "${NUM_GPUS:-}" ]; then
   NUM_GPUS=$(nvidia-smi -L 2>/dev/null | wc -l)
@@ -113,5 +113,7 @@ if [ "$RESET_LIBERO_HEADS" = "true" ]; then
     TORCHRUN_ARGS+=("reset_libero_heads=true")
 fi
 
-cd "$REPO_ROOT"
-torchrun "${TORCHRUN_ARGS[@]}"
+echo "Executing torchrun with arguments:"
+printf "  %s\n" "${TORCHRUN_ARGS[@]}"
+# cd "$REPO_ROOT"
+# torchrun "${TORCHRUN_ARGS[@]}"

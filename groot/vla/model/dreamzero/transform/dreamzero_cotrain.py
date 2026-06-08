@@ -34,6 +34,40 @@ def whitespace_clean(text):
     return text
 
 
+def _stack_or_pad_batch(values: List[np.ndarray], key: str) -> torch.Tensor:
+    arrays = [np.asarray(v) for v in values]
+    shapes = [arr.shape for arr in arrays]
+
+    if len(set(shapes)) == 1:
+        return torch.from_numpy(np.stack(arrays))
+
+    # Support variable-length temporal axes by padding only dim 0.
+    # All trailing dimensions must already agree.
+    if any(arr.ndim == 0 for arr in arrays):
+        raise ValueError(f"Cannot pad scalar values for key={key}, shapes={shapes}")
+
+    tail_shapes = [arr.shape[1:] for arr in arrays]
+    if len(set(tail_shapes)) != 1:
+        raise ValueError(
+            f"Cannot collate key={key}: trailing shapes differ: {shapes}"
+        )
+
+    max_len = max(arr.shape[0] for arr in arrays)
+    padded = []
+    for arr in arrays:
+        pad_len = max_len - arr.shape[0]
+        if pad_len == 0:
+            padded.append(arr)
+            continue
+        pad_width = [(0, pad_len)] + [(0, 0)] * (arr.ndim - 1)
+        padded.append(np.pad(arr, pad_width, mode="constant"))
+
+    # print(
+    #     f"[COLLATE PAD] key={key}, original_shapes={shapes}, padded_shape={(max_len,) + tail_shapes[0]}"
+    # )
+    return torch.from_numpy(np.stack(padded))
+
+
 class HuggingfaceTokenizer:
 
     def __init__(self, name, seq_len=None, clean=None, **kwargs):
@@ -185,7 +219,7 @@ def collate(features: List[dict], tokenizer: AutoTokenizer, num_views=3, embodim
             batch['text_attention_mask_negative'] = mask
         else:
             values = [elem[key] for elem in features]
-            batch[key] = torch.from_numpy(np.stack(values))
+            batch[key] = _stack_or_pad_batch(values, key)
     return batch
 
 

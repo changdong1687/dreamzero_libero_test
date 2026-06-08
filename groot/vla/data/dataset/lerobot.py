@@ -1948,8 +1948,8 @@ class MixtureSpecElement(BaseModel):
 
 class LeRobotMixtureDataset(Dataset):
     """
-    A mixture of multiple datasets. This class samples a single dataset based on the dataset weights and then calls the `__getitem__` method of the sampled dataset.
-    It is recommended to modify the single dataset class instead of this class.
+
+    
     """
 
     def __init__(

@@ -1253,7 +1253,8 @@ class CausalWanModel(ModelMixin, ConfigMixin):
                  hidden_size=1024,
                  diffusion_model_pretrained_path=None,
                  num_action_per_block=32,
-                 num_state_per_block=1):
+                 num_state_per_block=1,
+                 concat_first_frame_latent=True):
         r"""
         Initialize the diffusion model backbone.
 
@@ -1321,6 +1322,7 @@ class CausalWanModel(ModelMixin, ConfigMixin):
         self.hidden_size = hidden_size
         self.num_action_per_block = num_action_per_block
         self.num_state_per_block = num_state_per_block
+        self.concat_first_frame_latent = concat_first_frame_latent
 
         max_num_embodiments = 1
 
@@ -1377,7 +1379,7 @@ class CausalWanModel(ModelMixin, ConfigMixin):
             rope_params(1024, 2 * (d // 6)),
             rope_params(1024, 2 * (d // 6)),
         ]
-        if model_type == 'i2v':
+        if model_type in ('i2v', 'ti2v'):
             self.img_emb = MLPProj(1280, dim)
 
         # initialize weights
@@ -1911,7 +1913,7 @@ class CausalWanModel(ModelMixin, ConfigMixin):
             assert clip_feature is not None and y is not None
         assert context.shape[1] == self.text_len
 
-        if y is not None:
+        if y is not None and self.concat_first_frame_latent:
             x = torch.cat([x, y.to(dtype=x.dtype)], dim=1)
 
         # embeddings
@@ -1988,7 +1990,7 @@ class CausalWanModel(ModelMixin, ConfigMixin):
         if self.model_type == 'i2v':
             assert clip_feature is not None and y is not None
 
-        if y is not None:
+        if y is not None and self.concat_first_frame_latent:
             x = torch.cat([x, y.to(dtype=x.dtype)], dim=1)
 
         # embeddings
@@ -2048,7 +2050,7 @@ class CausalWanModel(ModelMixin, ConfigMixin):
             context = torch.cat([clip_embedding, context], dim=1)
 
         if clean_x is not None:
-            if y is not None:
+            if y is not None and self.concat_first_frame_latent:
                 clean_x = torch.cat([clean_x, y.to(dtype=clean_x.dtype)], dim=1)
             clean_x = self.patch_embedding(clean_x)
             clean_x = clean_x.flatten(start_dim=2).transpose(1, 2)
